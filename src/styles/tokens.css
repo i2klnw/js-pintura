@@ -1,0 +1,57 @@
+:root {
+  /* Palette — strictly monochrome black, white, and architectural grays */
+  --ink-black: #0a0a0a;
+  --ink-charcoal: #161616;
+  --ink-graphite: #262626;
+  --stone-700: #404040;
+  --stone-600: #525252;
+  --stone-500: #666666;
+  --stone-400: #8c8c8c;
+  --stone-300: #d4d4d4;
+  --stone-200: #e5e5e5;
+  --stone-100: #f2f2f2;
+  --canvas-white: #fafafa;
+  --pure-white: #ffffff;
+
+  /* Semantic roles */
+  --bg-page: var(--canvas-white);
+  --bg-subtle: var(--stone-100);
+  --bg-dark: var(--ink-black);
+  --bg-dark-elevated: var(--ink-charcoal);
+
+  --text-primary: var(--ink-black);
+  --text-secondary: var(--stone-600);
+  --text-muted: var(--stone-500);
+  --text-on-dark: var(--pure-white);
+  --text-on-dark-muted: #b8b8b8;
+
+  --border-light: var(--stone-200);
+  --border-strong: var(--ink-black);
+  --border-dark: #2a2a2a;
+
+  /* Typography */
+  --font-display: 'Syne', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 2.6vw, 2.35rem);
+  --text-3xl: clamp(2.15rem, 4vw, 3.5rem);
+  --text-hero: clamp(2.45rem, 5.4vw, 4.85rem);
+
+  /* Layout & spacing */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3.25rem);
+  --section-py: clamp(4.5rem, 8.5vw, 8.25rem);
+  --header-height: 76px;
+
+  /* Motion */
+  --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 340ms;
+  --duration-slow: 680ms;
+}
