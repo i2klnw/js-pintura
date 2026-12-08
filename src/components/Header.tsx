@@ -37,7 +37,7 @@ export function Header({ onRequestQuote }: HeaderProps) {
     <>
       <header className={`site-header${isScrolled ? ' is-scrolled' : ''}`}>
         <div className="container header-inner">
-          <a href="#inicio" aria-label="JS Pintura — Ir para o início">
+          <a href="#inicio" aria-label="GS Pintura — Ir para o início">
             <BrandMark />
           </a>
 

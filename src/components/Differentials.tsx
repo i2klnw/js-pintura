@@ -39,7 +39,7 @@ export function Differentials() {
             Compromissos em cada etapa.
           </h2>
           <p className="section-lead">
-            Princípios que orientam o trabalho da JS Pintura do primeiro contato
+            Princípios que orientam o trabalho da GS Pintura do primeiro contato
             à entrega final do ambiente.
           </p>
         </div>

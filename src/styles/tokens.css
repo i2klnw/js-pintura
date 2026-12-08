@@ -1,16 +1,16 @@
 :root {
-  /* Palette — strictly monochrome black, white, and architectural grays */
+  /* Palette — crisp architectural monochrome with warm natural depth */
   --ink-black: #0a0a0a;
-  --ink-charcoal: #161616;
-  --ink-graphite: #262626;
-  --stone-700: #404040;
-  --stone-600: #525252;
-  --stone-500: #666666;
-  --stone-400: #8c8c8c;
-  --stone-300: #d4d4d4;
-  --stone-200: #e5e5e5;
-  --stone-100: #f2f2f2;
-  --canvas-white: #fafafa;
+  --ink-charcoal: #151515;
+  --ink-graphite: #242424;
+  --stone-700: #3d3d3c;
+  --stone-600: #525250;
+  --stone-500: #666664;
+  --stone-400: #8c8c89;
+  --stone-300: #d4d4d0;
+  --stone-200: #e6e6e3;
+  --stone-100: #f3f3f1;
+  --canvas-white: #fafaf9;
   --pure-white: #ffffff;
 
   /* Semantic roles */
@@ -23,11 +23,11 @@
   --text-secondary: var(--stone-600);
   --text-muted: var(--stone-500);
   --text-on-dark: var(--pure-white);
-  --text-on-dark-muted: #b8b8b8;
+  --text-on-dark-muted: #c2c2be;
 
   --border-light: var(--stone-200);
   --border-strong: var(--ink-black);
-  --border-dark: #2a2a2a;
+  --border-dark: #2a2a29;
 
   /* Typography */
   --font-display: 'Syne', 'Helvetica Neue', Arial, sans-serif;
@@ -39,19 +39,23 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: clamp(1.75rem, 2.6vw, 2.35rem);
-  --text-3xl: clamp(2.15rem, 4vw, 3.5rem);
-  --text-hero: clamp(2.45rem, 5.4vw, 4.85rem);
+  --text-2xl: clamp(1.75rem, 2.7vw, 2.4rem);
+  --text-3xl: clamp(2.2rem, 4.1vw, 3.65rem);
+  --text-hero: clamp(2.05rem, 5.4vw, 5rem);
 
   /* Layout & spacing */
   --container-max: 1320px;
   --container-pad: clamp(1.25rem, 4vw, 3.25rem);
-  --section-py: clamp(4.5rem, 8.5vw, 8.25rem);
-  --header-height: 76px;
+  --section-py: clamp(4.75rem, 8.8vw, 8.5rem);
+  --header-height: 78px;
+
+  /* Elevation */
+  --shadow-subtle: 0 12px 32px rgba(10, 10, 10, 0.06);
+  --shadow-elevated: 0 20px 44px rgba(10, 10, 10, 0.14);
 
   /* Motion */
   --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 340ms;
+  --duration-fast: 200ms;
+  --duration-base: 360ms;
   --duration-slow: 680ms;
 }

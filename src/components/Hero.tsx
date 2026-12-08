@@ -14,8 +14,8 @@ export function Hero({ onRequestQuote }: HeroProps) {
     >
       <div className="hero-media" aria-hidden="true">
         <img
-          src="/images/hero-interior.jpg"
-          alt="Ambiente minimalista com acabamento de pintura fosca impecável"
+          src="/images/pintura-residencial-color.jpg"
+          alt="Ambiente residencial contemporâneo com acabamento de pintura fosca impecável sob luz natural"
           className="hero-image"
           fetchPriority="high"
           decoding="async"
@@ -25,30 +25,40 @@ export function Hero({ onRequestQuote }: HeroProps) {
       </div>
 
       <div className="container hero-content-wrap">
-        <div>
+        <div className="hero-primary-col">
           <h1 id="hero-heading" className="hero-headline">
             <span className="hero-headline-line">Transformamos espaços.</span>
             <span className="hero-headline-line">Valorizamos cada detalhe.</span>
           </h1>
 
           <p className="hero-subtitle">
-            Serviços de pintura em Amparo/SP, com atenção aos detalhes e
-            compromisso com a qualidade do acabamento.
+            Serviços de pintura em Amparo/SP e Região, com atenção aos detalhes
+            e compromisso com a qualidade do acabamento.
           </p>
 
           <div className="hero-actions">
             <button
               type="button"
               onClick={onRequestQuote}
-              className="btn btn-primary-light"
+              className="btn btn-primary-light btn-hero-primary"
             >
-              Solicitar orçamento
-              <ArrowUpRight size={17} strokeWidth={1.75} aria-hidden="true" />
+              <span>Solicitar orçamento</span>
+              <ArrowUpRight
+                size={17}
+                strokeWidth={1.9}
+                className="btn-arrow"
+                aria-hidden="true"
+              />
             </button>
 
-            <a href="#trabalhos" className="btn btn-outline-light">
-              Conhecer nossos trabalhos
-              <ArrowDownRight size={17} strokeWidth={1.75} aria-hidden="true" />
+            <a href="#pinturas" className="btn btn-outline-light">
+              <span>Ver nossas pinturas</span>
+              <ArrowDownRight
+                size={17}
+                strokeWidth={1.75}
+                className="btn-arrow-down"
+                aria-hidden="true"
+              />
             </a>
           </div>
         </div>
@@ -61,6 +71,15 @@ export function Hero({ onRequestQuote }: HeroProps) {
             Pintura residencial, comercial e fachadas com execução limpa e foco
             em cada superfície.
           </p>
+          {SITE_CONFIG.contact.whatsappDisplay && (
+            <button
+              type="button"
+              onClick={onRequestQuote}
+              className="hero-aside-phone"
+            >
+              WhatsApp: {SITE_CONFIG.contact.whatsappDisplay}
+            </button>
+          )}
         </aside>
       </div>
     </section>

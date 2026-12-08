@@ -19,7 +19,7 @@ export function About() {
 
           <div className="about-paragraphs">
             <p>
-              A JS Pintura tem como propósito transformar ambientes por meio da
+              A GS Pintura tem como propósito transformar ambientes por meio da
               pintura, valorizando cada espaço com cuidado, atenção aos detalhes
               e compromisso com o resultado.
             </p>

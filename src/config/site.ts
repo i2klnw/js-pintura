@@ -1,8 +1,8 @@
 /**
- * Configuração centralizada da JS Pintura.
+ * Configuração centralizada da GS Pintura.
  *
  * IMPORTANTE:
- * Nenhum dado fictício (telefone, endereço completo, e-mail ou redes sociais) foi inventado.
+ * Nenhum dado fictício (endereço completo, e-mail ou redes sociais) foi inventado.
  * Preencha os campos `null` abaixo assim que os canais oficiais da empresa estiverem definidos.
  */
 
@@ -27,7 +27,7 @@ export interface SiteConfig {
     whatsappDefaultMessage: string;
     /**
      * Handle ou URL completa do Instagram da empresa.
-     * Exemplo futuro: "https://instagram.com/jspintura"
+     * Exemplo futuro: "https://instagram.com/gspintura"
      */
     instagramUrl: string | null;
     instagramHandle: string | null;
@@ -44,8 +44,8 @@ export interface SiteConfig {
 
 export const SITE_CONFIG: SiteConfig = {
   company: {
-    name: 'JS Pintura',
-    shortName: 'JS',
+    name: 'GS Pintura',
+    shortName: 'GS',
     city: 'Amparo',
     state: 'SP',
     locationLabel: 'Amparo — São Paulo',
@@ -55,7 +55,7 @@ export const SITE_CONFIG: SiteConfig = {
     whatsappNumber: '5519998404339',
     whatsappDisplay: '(19) 99840-4339',
     whatsappDefaultMessage:
-      'Olá! Gostaria de solicitar um orçamento com a JS Pintura em Amparo/SP.',
+      'Olá! Gostaria de solicitar um orçamento com a GS Pintura em Amparo/SP.',
     instagramUrl: null,
     instagramHandle: null,
     streetAddress: null,
@@ -64,7 +64,7 @@ export const SITE_CONFIG: SiteConfig = {
   navigation: [
     { label: 'Início', href: '#inicio' },
     { label: 'Serviços', href: '#servicos' },
-    { label: 'Nossos trabalhos', href: '#trabalhos' },
+    { label: 'Pinturas', href: '#pinturas' },
     { label: 'Sobre nós', href: '#sobre' },
     { label: 'Contato', href: '#contato' },
   ],

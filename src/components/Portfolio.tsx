@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,18 +9,30 @@ import {
 } from 'lucide-react';
 import {
   BEFORE_AFTER_SHOWCASE,
+  PORTFOLIO_FILTERS,
   PORTFOLIO_ITEMS,
+  type PortfolioFilter,
   type PortfolioItem,
 } from '../data/content';
 import { useReveal } from '../hooks/useReveal';
 
 export function Portfolio() {
+  const [activeFilter, setActiveFilter] = useState<PortfolioFilter>('Todas');
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [sliderPosition, setSliderPosition] = useState<number>(52);
+  const [sliderPosition, setSliderPosition] = useState<number>(50);
   const { ref, isVisible } = useReveal<HTMLElement>();
 
+  const filteredItems = useMemo(() => {
+    if (activeFilter === 'Todas') return PORTFOLIO_ITEMS;
+    return PORTFOLIO_ITEMS.filter((item) => item.filter === activeFilter);
+  }, [activeFilter]);
+
   const selectedItem: PortfolioItem | null =
-    selectedIndex !== null ? PORTFOLIO_ITEMS[selectedIndex] : null;
+    selectedIndex !== null ? filteredItems[selectedIndex] ?? null : null;
+
+  useEffect(() => {
+    setSelectedIndex(null);
+  }, [activeFilter]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -30,13 +42,13 @@ export function Portfolio() {
         setSelectedIndex(null);
       } else if (event.key === 'ArrowRight') {
         setSelectedIndex((prev) =>
-          prev === null ? null : (prev + 1) % PORTFOLIO_ITEMS.length
+          prev === null ? null : (prev + 1) % filteredItems.length
         );
       } else if (event.key === 'ArrowLeft') {
         setSelectedIndex((prev) =>
           prev === null
             ? null
-            : (prev - 1 + PORTFOLIO_ITEMS.length) % PORTFOLIO_ITEMS.length
+            : (prev - 1 + filteredItems.length) % filteredItems.length
         );
       }
     };
@@ -47,11 +59,11 @@ export function Portfolio() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedIndex]);
+  }, [selectedIndex, filteredItems.length]);
 
   return (
     <section
-      id="trabalhos"
+      id="pinturas"
       ref={ref}
       className="section-block portfolio-section"
       aria-labelledby="portfolio-heading"
@@ -59,6 +71,7 @@ export function Portfolio() {
       <div className={`container reveal${isVisible ? ' is-visible' : ''}`}>
         <div className="portfolio-header">
           <div>
+            <p className="portfolio-section-label">Pinturas</p>
             <h2 id="portfolio-heading" className="section-title">
               O resultado está nos detalhes.
             </h2>
@@ -67,17 +80,42 @@ export function Portfolio() {
           <div className="illustrative-banner" role="note">
             <Info size={16} strokeWidth={1.75} aria-hidden="true" />
             <span>
-              <strong>Imagens ilustrativas:</strong> acervo demonstrativo
-              enquanto as fotografias reais da JS Pintura são organizadas.
+              <strong>Imagens ilustrativas:</strong> acervo demonstrativo em
+              cores reais enquanto as fotografias dos projetos da GS Pintura são
+              organizadas.
             </span>
           </div>
         </div>
 
-        <div className="portfolio-grid">
-          {PORTFOLIO_ITEMS.map((item, index) => (
+        <div
+          className="portfolio-filters"
+          role="tablist"
+          aria-label="Filtrar pinturas por categoria"
+        >
+          {PORTFOLIO_FILTERS.map((filter) => {
+            const isActive = activeFilter === filter;
+            return (
+              <button
+                key={filter}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveFilter(filter)}
+                className={`portfolio-filter-btn${isActive ? ' is-active' : ''}`}
+              >
+                {filter}
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          className={`portfolio-grid${filteredItems.length === 1 ? ' portfolio-grid--single' : ''}`}
+        >
+          {filteredItems.map((item, index) => (
             <figure
               key={item.id}
-              className={`portfolio-item portfolio-item--${item.layout}`}
+              className={`portfolio-item portfolio-item--${filteredItems.length === 1 ? 'wide' : item.layout}`}
             >
               <button
                 type="button"
@@ -88,10 +126,11 @@ export function Portfolio() {
                 <img
                   src={item.image}
                   alt={item.alt}
-                  className="portfolio-img"
+                  className="portfolio-img portfolio-img--color"
                   loading="lazy"
                   decoding="async"
                 />
+                <div className="portfolio-card-scrim" aria-hidden="true" />
                 {item.isIllustrative && (
                   <span className="portfolio-badge">Imagem ilustrativa</span>
                 )}
@@ -112,27 +151,32 @@ export function Portfolio() {
           ))}
         </div>
 
-        {/* Estrutura preparada para comparações de antes e depois */}
+        {/* Estrutura preparada para comparações de antes e depois em cores reais */}
         <div className="compare-block" aria-labelledby="compare-heading">
           <div>
+            <p className="portfolio-section-label">Comparativo visual</p>
             <h3 id="compare-heading" className="compare-heading">
               Antes e depois.
             </h3>
             <p className="compare-text">{BEFORE_AFTER_SHOWCASE.caption}</p>
             <p className="compare-note">
-              Arraste o controle lateral para visualizar a transição entre
-              superfície sem tratamento e acabamento final.{' '}
+              Arraste o controle lateral para visualizar a transformação entre
+              parede desgastada e acabamento final em cores reais.{' '}
               <strong>Exemplo ilustrativo.</strong>
             </p>
           </div>
 
-          <div className="compare-stage">
+          <div
+            className="compare-stage"
+            onDragStart={(event) => event.preventDefault()}
+          >
             <img
               src={BEFORE_AFTER_SHOWCASE.beforeImage}
               alt={BEFORE_AFTER_SHOWCASE.beforeAlt}
-              className="compare-img"
+              className="compare-img compare-img--color"
               loading="lazy"
               decoding="async"
+              draggable={false}
             />
 
             <div
@@ -142,9 +186,10 @@ export function Portfolio() {
               <img
                 src={BEFORE_AFTER_SHOWCASE.afterImage}
                 alt={BEFORE_AFTER_SHOWCASE.afterAlt}
-                className="compare-img"
+                className="compare-img compare-img--color"
                 loading="lazy"
                 decoding="async"
+                draggable={false}
               />
             </div>
 
@@ -198,36 +243,40 @@ export function Portfolio() {
                 }}
               >
                 {String(selectedIndex + 1).padStart(2, '0')} /{' '}
-                {String(PORTFOLIO_ITEMS.length).padStart(2, '0')}
+                {String(filteredItems.length).padStart(2, '0')}
                 {selectedItem.isIllustrative ? ' — Imagem ilustrativa' : ''}
               </span>
 
               <div className="lightbox-controls">
-                <button
-                  type="button"
-                  className="lightbox-icon-btn"
-                  aria-label="Imagem anterior"
-                  onClick={() =>
-                    setSelectedIndex(
-                      (selectedIndex - 1 + PORTFOLIO_ITEMS.length) %
-                        PORTFOLIO_ITEMS.length
-                    )
-                  }
-                >
-                  <ChevronLeft size={18} strokeWidth={1.75} />
-                </button>
-                <button
-                  type="button"
-                  className="lightbox-icon-btn"
-                  aria-label="Próxima imagem"
-                  onClick={() =>
-                    setSelectedIndex(
-                      (selectedIndex + 1) % PORTFOLIO_ITEMS.length
-                    )
-                  }
-                >
-                  <ChevronRight size={18} strokeWidth={1.75} />
-                </button>
+                {filteredItems.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="lightbox-icon-btn"
+                      aria-label="Imagem anterior"
+                      onClick={() =>
+                        setSelectedIndex(
+                          (selectedIndex - 1 + filteredItems.length) %
+                            filteredItems.length
+                        )
+                      }
+                    >
+                      <ChevronLeft size={18} strokeWidth={1.75} />
+                    </button>
+                    <button
+                      type="button"
+                      className="lightbox-icon-btn"
+                      aria-label="Próxima imagem"
+                      onClick={() =>
+                        setSelectedIndex(
+                          (selectedIndex + 1) % filteredItems.length
+                        )
+                      }
+                    >
+                      <ChevronRight size={18} strokeWidth={1.75} />
+                    </button>
+                  </>
+                )}
                 <button
                   type="button"
                   className="lightbox-icon-btn"
@@ -243,7 +292,7 @@ export function Portfolio() {
               <img
                 src={selectedItem.image}
                 alt={selectedItem.alt}
-                className="lightbox-img"
+                className="lightbox-img lightbox-img--color"
               />
             </div>
 

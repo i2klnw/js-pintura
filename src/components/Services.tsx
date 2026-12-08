@@ -25,8 +25,9 @@ export function Services() {
             Transformação.
           </h2>
           <p className="services-prelim-note">
-            Categorias preliminares de atendimento em Amparo/SP — sujeitas à
-            confirmação final pela JS Pintura conforme o escopo de cada projeto.
+            Categorias preliminares de atendimento em Amparo/SP e Região —
+            sujeitas à confirmação final pela GS Pintura conforme o escopo de
+            cada projeto.
           </p>
         </div>
 

@@ -41,8 +41,8 @@ export function ContactNoticeModal({
         <div className="contact-modal-header">
           <h2 id="contact-modal-title" className="contact-modal-title">
             {isWhatsApp
-              ? 'WhatsApp da JS Pintura em configuração'
-              : 'Instagram da JS Pintura em configuração'}
+              ? 'WhatsApp da GS Pintura em configuração'
+              : 'Instagram da GS Pintura em configuração'}
           </h2>
           <button
             type="button"

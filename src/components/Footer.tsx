@@ -20,8 +20,8 @@ export function Footer({
       <div className="container">
         <div className="footer-top">
           <div>
-            <a href="#inicio" aria-label="JS Pintura — Voltar ao topo">
-              <BrandMark inverted showLocation={false} />
+            <a href="#inicio" aria-label="GS Pintura — Voltar ao topo">
+              <BrandMark variant="footer" />
             </a>
             <p className="footer-location">
               {SITE_CONFIG.company.locationLabel}

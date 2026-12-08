@@ -24,7 +24,7 @@ export function FinalCta({ onRequestQuote }: FinalCtaProps) {
             Seu próximo projeto começa aqui.
           </h2>
           <p className="cta-description">
-            Quer renovar seu ambiente? Entre em contato com a JS Pintura e
+            Quer renovar seu ambiente? Entre em contato com a GS Pintura e
             solicite seu orçamento.
           </p>
         </div>

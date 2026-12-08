@@ -8,10 +8,18 @@ export interface ServiceItem {
   imageAlt: string;
 }
 
+export type PortfolioFilter =
+  | 'Todas'
+  | 'Residencial'
+  | 'Comercial'
+  | 'Acabamento'
+  | 'Fachadas';
+
 export interface PortfolioItem {
   id: string;
   title: string;
   category: string;
+  filter: Exclude<PortfolioFilter, 'Todas'>;
   description: string;
   image: string;
   alt: string;
@@ -37,8 +45,16 @@ export interface DifferentialItem {
   icon: 'details' | 'care' | 'finish' | 'personal' | 'commitment';
 }
 
+export const PORTFOLIO_FILTERS: PortfolioFilter[] = [
+  'Todas',
+  'Residencial',
+  'Comercial',
+  'Acabamento',
+  'Fachadas',
+];
+
 /**
- * Categorias preliminares de serviços — sujeitas à confirmação da empresa.
+ * Categorias preliminares de serviços — sujeitas à confirmação da GS Pintura.
  */
 export const SERVICES: ServiceItem[] = [
   {
@@ -50,7 +66,8 @@ export const SERVICES: ServiceItem[] = [
     details:
       'Planejamento por ambiente, proteção completa das superfícies e acabamento uniforme que valoriza a iluminação natural.',
     image: '/images/hero-interior.jpg',
-    imageAlt: 'Ambiente residencial minimalista com acabamento fosco claro (imagem ilustrativa)',
+    imageAlt:
+      'Ambiente residencial minimalista com acabamento fosco claro (imagem ilustrativa)',
   },
   {
     id: 'pintura-comercial',
@@ -61,7 +78,8 @@ export const SERVICES: ServiceItem[] = [
     details:
       'Execução organizada para renovar ambientes profissionais com precisão visual e mínima interferência na operação.',
     image: '/images/commercial-studio.jpg',
-    imageAlt: 'Espaço comercial contemporâneo em tons neutros (imagem ilustrativa)',
+    imageAlt:
+      'Espaço comercial contemporâneo em tons neutros (imagem ilustrativa)',
   },
   {
     id: 'pintura-interna',
@@ -72,7 +90,8 @@ export const SERVICES: ServiceItem[] = [
     details:
       'Cobertura homogênea e atenção especial à incidência de luz sobre paredes internas para eliminar marcas e irregularidades.',
     image: '/images/detail-finish.jpg',
-    imageAlt: 'Detalhe de encontro entre parede branca fosca e acabamento escuro (imagem ilustrativa)',
+    imageAlt:
+      'Detalhe de encontro entre parede branca fosca e acabamento escuro (imagem ilustrativa)',
   },
   {
     id: 'pintura-externa-fachadas',
@@ -83,7 +102,8 @@ export const SERVICES: ServiceItem[] = [
     details:
       'Avaliação do substrato e aplicação criteriosa voltada à durabilidade estética e conservação da fachada.',
     image: '/images/facade-minimal.jpg',
-    imageAlt: 'Fachada arquitetônica minimalista em tons de branco e grafite (imagem ilustrativa)',
+    imageAlt:
+      'Fachada arquitetônica minimalista em tons de branco e grafite (imagem ilustrativa)',
   },
   {
     id: 'preparacao-superficies',
@@ -94,7 +114,8 @@ export const SERVICES: ServiceItem[] = [
     details:
       'Um acabamento duradouro começa na preparação: tratamento de imperfeições para garantir aderência e lisura.',
     image: '/images/compare-before.jpg',
-    imageAlt: 'Superfície em fase anterior à preparação e pintura (imagem ilustrativa)',
+    imageAlt:
+      'Superfície em fase anterior à preparação e pintura (imagem ilustrativa)',
   },
   {
     id: 'renovacao-acabamento',
@@ -105,56 +126,61 @@ export const SERVICES: ServiceItem[] = [
     details:
       'Repintura criteriosa e retoques de precisão para devolver vitalidade e sofisticação aos espaços.',
     image: '/images/compare-after.jpg',
-    imageAlt: 'Ambiente renovado com pintura fosca uniforme e rodapé escuro (imagem ilustrativa)',
+    imageAlt:
+      'Ambiente renovado com pintura fosca uniforme e rodapé escuro (imagem ilustrativa)',
   },
 ];
 
 /**
- * Portfólio — atualmente utilizando imagens ilustrativas claramente identificadas.
- * Substitua os caminhos de imagem e marque `isIllustrative: false` quando as fotos reais forem disponibilizadas.
+ * Seção Pinturas — imagens coloridas ilustrativas claramente identificadas.
+ * Substitua os caminhos de imagem e marque `isIllustrative: false` quando as fotos reais da GS Pintura forem disponibilizadas.
  */
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'sala-minimalista',
-    title: 'Sala integrada em acabamento fosco',
-    category: 'Pintura interna',
+    id: 'sala-residencial-areia',
+    title: 'Sala integrada em tons naturais e fosco',
+    category: 'Pintura residencial',
+    filter: 'Residencial',
     description:
-      'Superfícies contínuas em tom neutro claro valorizando o desenho da luz natural.',
-    image: '/images/hero-interior.jpg',
-    alt: 'Sala contemporânea com paredes em pintura fosca clara (imagem ilustrativa)',
+      'Composição acolhedora entre branco mineral, areia suave e parede de destaque em oliva queimado sob luz natural.',
+    image: '/images/pintura-residencial-color.jpg',
+    alt: 'Sala contemporânea colorida com paredes em tom areia e oliva fosco (imagem ilustrativa)',
     layout: 'wide',
     isIllustrative: true,
   },
   {
-    id: 'galeria-comercial',
-    title: 'Ambiente comercial com contraste grafite',
+    id: 'espaco-comercial-moderno',
+    title: 'Ambiente comercial luminoso e contemporâneo',
     category: 'Pintura comercial',
+    filter: 'Comercial',
     description:
-      'Encontro preciso entre parede grafite fosco e planos brancos sob iluminação direcionada.',
-    image: '/images/commercial-studio.jpg',
-    alt: 'Corredor de estúdio comercial em branco e cinza grafite (imagem ilustrativa)',
+      'Paredes claras uniformes integradas à marcenaria e iluminação arquitetônica para valorizar o espaço de trabalho.',
+    image: '/images/pintura-comercial-color.jpg',
+    alt: 'Escritório comercial contemporâneo com paredes claras e acabamento uniforme (imagem ilustrativa)',
     layout: 'tall',
     isIllustrative: true,
   },
   {
-    id: 'detalhe-recorte',
-    title: 'Precisão em recortes e rodapés',
-    category: 'Acabamento',
+    id: 'detalhe-recorte-color',
+    title: 'Precisão em recortes, molduras e rodapés',
+    category: 'Acabamento fino',
+    filter: 'Acabamento',
     description:
-      'Linha limpa no encontro entre alvenaria, esquadrias e rodapé escuro.',
-    image: '/images/detail-finish.jpg',
-    alt: 'Close-up de acabamento preciso entre parede branca e rodapé preto (imagem ilustrativa)',
+      'Transição nítida entre parede fosca em tom sálvia-taupe e esquadria acetinada branca.',
+    image: '/images/pintura-acabamento-color.jpg',
+    alt: 'Close-up colorido de recorte preciso entre parede sálvia-taupe e moldura branca acetinada (imagem ilustrativa)',
     layout: 'standard',
     isIllustrative: true,
   },
   {
-    id: 'fachada-contemporanea',
-    title: 'Fachada residencial em dois tons',
+    id: 'fachada-contemporanea-color',
+    title: 'Fachada residencial em branco mineral e grafite',
     category: 'Pintura externa e fachadas',
+    filter: 'Fachadas',
     description:
-      'Volumes arquitetônicos definidos pelo equilíbrio entre branco mineral e cinza profundo.',
-    image: '/images/facade-minimal.jpg',
-    alt: 'Fachada contemporânea em branco e cinza escuro (imagem ilustrativa)',
+      'Contraste arquitetônico de alta durabilidade valorizando volumes externos e o paisagismo ao redor.',
+    image: '/images/pintura-fachada-color.jpg',
+    alt: 'Fachada residencial brasileira contemporânea pintada em branco mineral e cinza grafite com paisagismo verde (imagem ilustrativa)',
     layout: 'wide',
     isIllustrative: true,
   },
@@ -162,13 +188,15 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 
 export const BEFORE_AFTER_SHOWCASE: BeforeAfterItem = {
   id: 'renovacao-parede',
-  title: 'Preparação e renovação de superfície',
+  title: 'Preparação e renovação de ambiente',
   caption:
-    'Estrutura interativa pronta para receber comparativos reais de antes e depois dos projetos executados pela JS Pintura.',
-  beforeImage: '/images/compare-before.jpg',
-  beforeAlt: 'Ambiente antes da preparação e pintura (imagem ilustrativa)',
-  afterImage: '/images/compare-after.jpg',
-  afterAlt: 'Ambiente após a preparação e acabamento final (imagem ilustrativa)',
+    'Estrutura interativa preparada para receber comparativos reais de antes e depois dos projetos executados pela GS Pintura.',
+  beforeImage: '/images/compare-before-color.jpg',
+  beforeAlt:
+    'Parede desgastada com marcas e correções antes da pintura (imagem ilustrativa)',
+  afterImage: '/images/pintura-residencial-color.jpg',
+  afterAlt:
+    'Ambiente renovado com pintura fosca uniforme e luz natural (imagem ilustrativa)',
   isIllustrative: true,
 };
 
@@ -198,7 +226,7 @@ export const DIFFERENTIALS: DifferentialItem[] = [
     id: 'atendimento',
     title: 'Atendimento personalizado',
     description:
-      'Escuta próxima em Amparo/SP para entender o perfil do imóvel e indicar a melhor solução.',
+      'Escuta próxima em Amparo/SP e Região para entender o perfil do imóvel e indicar a melhor solução.',
     icon: 'personal',
   },
   {
